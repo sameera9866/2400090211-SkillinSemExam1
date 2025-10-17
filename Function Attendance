@@ -1,0 +1,35 @@
+import React, { useState } from 'react';
+
+function AttendanceTracker() {
+  const students = ['Alice', 'Bob', 'Charlie', 'David'];
+  const [present, setPresent] = useState([]);
+
+  const handleCheckboxChange = (student) => {
+    if (present.includes(student)) {
+      setPresent(present.filter(name => name !== student));
+    } else {
+      setPresent([...present, student]);
+    }
+  };
+
+  return (
+    <div>
+      <h2>Attendance Tracker</h2>
+      {students.map(student => (
+        <div key={student}>
+          <label>
+            <input
+              type="checkbox"
+              checked={present.includes(student)}
+              onChange={() => handleCheckboxChange(student)}
+            />
+            {student}
+          </label>
+        </div>
+      ))}
+      <h3>Total Present: {present.length}</h3>
+    </div>
+  );
+}
+
+export default AttendanceTracker;
